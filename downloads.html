@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DESCARGAS - HANNI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #fafafa;
+            --text: #1a1a1a;
+            --accent: #2a2a2a;
+            --muted: #888;
+            --line: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Playfair Display', 'Noto Serif JP', Georgia, serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0 60px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            margin-right: -0.3em;
+            color: var(--text);
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            color: var(--muted);
+            letter-spacing: 0.2em;
+            margin-top: 15px;
+            text-transform: uppercase;
+        }
+
+        .nav {
+            margin-top: 30px;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+        }
+
+        .nav a {
+            color: var(--muted);
+            text-decoration: none;
+            margin: 0 20px;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover { color: var(--text); }
+        .nav a.active { color: var(--text); }
+
+        /* Form */
+        .download-form {
+            background: #fff;
+            border: 1px solid var(--line);
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        input[type="url"] {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--line);
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: var(--bg);
+            transition: border-color 0.2s;
+        }
+
+        input[type="url"]:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .format-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .format-option {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .format-option input {
+            display: none;
+        }
+
+        .format-option label {
+            display: block;
+            padding: 20px 15px;
+            border: 1px solid var(--line);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.75rem;
+        }
+
+        .format-option input:checked + label {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .format-option label:hover {
+            border-color: var(--muted);
+        }
+
+        .format-option .format-icon {
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 18px;
+            background: var(--text);
+            color: #fff;
+            border: none;
+            font-family: inherit;
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        button:hover { opacity: 0.8; }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Jobs */
+        .jobs-header {
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .job-list {
+            list-style: none;
+        }
+
+        .job-item {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .job-item:last-child { border-bottom: none; }
+
+        .job-url {
+            font-size: 0.85rem;
+            color: var(--accent);
+            word-break: break-all;
+            margin-bottom: 8px;
+        }
+
+        .job-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 0.7rem;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+        }
+
+        .job-status {
+            display: inline-block;
+            padding: 3px 10px;
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .status-queued { background: #f0f0f0; color: var(--muted); }
+        .status-running { background: #e0e0e0; color: var(--accent); }
+        .status-done { background: #d0e0d0; color: #2a5a2a; }
+        .status-error { background: #e0d0d0; color: #5a2a2a; }
+
+        .job-filename {
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: var(--accent);
+        }
+
+        .job-error {
+            margin-top: 5px;
+            font-size: 0.75rem;
+            color: #aa4444;
+        }
+
+        .empty-jobs {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        .refresh-hint {
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--muted);
+            margin-top: 20px;
+            letter-spacing: 0.1em;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid var(--line);
+            font-size: 0.7rem;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Descargas</h1>
+            <p class="subtitle">Hanni Downloader</p>
+            <div class="nav">
+                <a href="/">Inicio</a>
+                <a href="/downloads" class="active">Descargas</a>
+            </div>
+        </header>
+
+        <div class="download-form">
+            <form id="downloadForm">
+                <div class="form-group">
+                    <label for="url">URL (YouTube, Twitter, TikTok...)</label>
+                    <input type="url" id="url" placeholder="https://..." required>
+                </div>
+
+                <div class="form-group">
+                    <label>Formato</label>
+                    <div class="format-options">
+                        <div class="format-option">
+                            <input type="radio" name="format" value="video" id="formatVideo" checked>
+                            <label for="formatVideo">
+                                <span class="format-icon">🎬</span>
+                                Video
+                            </label>
+                        </div>
+                        <div class="format-option">
+                            <input type="radio" name="format" value="audio" id="formatAudio">
+                            <label for="formatAudio">
+                                <span class="format-icon">🎵</span>
+                                Audio (MP3)
+                            </label>
+                        </div>
+                        <div class="format-option">
+                            <input type="radio" name="format" value="video_audio" id="formatBoth">
+                            <label for="formatBoth">
+                                <span class="format-icon">🎥</span>
+                                Video + Audio
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn">Descargar</button>
+            </form>
+        </div>
+
+        <div class="jobs-header">Historial</div>
+        <ul class="job-list" id="jobList">
+            <li class="empty-jobs">Sin descargas recientes</li>
+        </ul>
+
+        <p class="refresh-hint">La página se actualiza automáticamente cada 3 segundos</p>
+
+        <footer>
+            &copy; 2026 HANNI
+        </footer>
+    </div>
+
+    <script>
+        let lastJobs = {};
+
+        async function fetchJobs() {
+            try {
+                const res = await fetch('/api/jobs');
+                const jobs = await res.json();
+
+                const list = document.getElementById('jobList');
+
+                // Check if anything changed
+                const newKeys = Object.keys(jobs).sort().join(',');
+                const oldKeys = Object.keys(lastJobs).sort().join(',');
+
+                if (newKeys !== oldKeys) {
+                    lastJobs = jobs;
+                    renderJobs(jobs);
+                }
+            } catch (e) {
+                console.error('Error fetching jobs:', e);
+            }
+        }
+
+        function renderJobs(jobs) {
+            const list = document.getElementById('jobList');
+            const keys = Object.keys(jobs).sort().reverse();
+
+            if (keys.length === 0) {
+                list.innerHTML = '<li class="empty-jobs">Sin descargas recientes</li>';
+                return;
+            }
+
+            list.innerHTML = keys.map(id => {
+                const job = jobs[id];
+                const formatLabels = {
+                    'video': 'Video',
+                    'audio': 'Audio MP3',
+                    'video_audio': 'Video + Audio'
+                };
+
+                return `
+                    <li class="job-item">
+                        <div class="job-url">${escapeHtml(job.url)}</div>
+                        <div class="job-meta">
+                            <span class="job-status status-${job.status}">${job.status}</span>
+                            <span>${formatLabels[job.format] || job.format}</span>
+                        </div>
+                        ${job.filename ? `<div class="job-filename">✓ ${escapeHtml(job.filename)}</div>` : ''}
+                        ${job.error ? `<div class="job-error">✗ ${escapeHtml(job.error)}</div>` : ''}
+                    </li>
+                `;
+            }).join('');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        document.getElementById('downloadForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const url = document.getElementById('url').value.trim();
+            const format = document.querySelector('input[name="format"]:checked').value;
+
+            btn.disabled = true;
+            btn.textContent = 'Enviando...';
+
+            try {
+                const res = await fetch('/api/download', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url, format })
+                });
+
+                const data = await res.json();
+
+                if (data.error) {
+                    alert('Error: ' + data.error);
+                } else {
+                    document.getElementById('url').value = '';
+                }
+            } catch (e) {
+                alert('Error de conexión');
+            }
+
+            btn.disabled = false;
+            btn.textContent = 'Descargar';
+        });
+
+        // Poll for updates
+        setInterval(fetchJobs, 3000);
+        fetchJobs();
+    </script>
+</body>
+</html>
